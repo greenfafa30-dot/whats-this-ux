@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's This UX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+/* ===== RESET & TOKENS ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+
+:root {
+  --bg-base: #08090a;
+  --bg-elevated: #121212;
+  --bg-surface: #1b1c1d;
+  --bg-hover: #1e1f23;
+  --text-primary: #FAFAFA;
+  --text-secondary: rgba(255,255,255,0.64);
+  --text-tertiary: rgba(255,255,255,0.48);
+  --text-quaternary: rgba(255,255,255,0.32);
+  --accent: #5E6AD2;
+  --accent-hover: #848CD0;
+  --accent-subtle: rgba(94,106,210,0.12);
+  --border-default: rgba(255,255,255,0.08);
+  --border-hover: rgba(255,255,255,0.16);
+  --border-active: rgba(255,255,255,0.24);
+  --color-green: #30A46C;
+  --color-red: #E5484D;
+  --color-amber: #F5A623;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.06);
+  --content-width: 800px;
+  --page-padding: clamp(20px, 5vw, 80px);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: rgba(8,9,10,0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--page-padding);
+}
+.navbar__inner {
+  max-width: var(--content-width);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar__logo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.navbar__logo-icon {
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.navbar__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: color 100ms ease-out, background 100ms ease-out;
+}
+.navbar__btn:hover {
+  color: var(--text-primary);
+  background: var(--glass-bg);
+}
+.navbar__btn.active {
+  color: var(--accent);
+  background: var(--accent-subtle);
+}
+.navbar__btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+.navbar__btn .history-count {
+  font-size: 10px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+/* ===== MAIN ===== */
+main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px var(--page-padding) 80px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  padding: 80px 0 48px;
+  text-align: center;
+}
+.hero__title {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+  color: var(--text-primary);
+}
+.hero__subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* ===== INPUT AREA ===== */
+.input-section {
+  margin-bottom: 32px;
+}
+.input-group {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.url-input {
+  flex: 1;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+.url-input::placeholder {
+  color: var(--text-quaternary);
+}
+.url-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(94,106,210,0.15);
+}
+.generate-btn {
+  height: 48px;
+  padding: 0 24px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background 100ms ease-out, transform 100ms ease-out;
+}
+.generate-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.generate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.generate-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+.generate-btn .spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.stop-btn {
+  height: 48px;
+  padding: 0 20px;
+  background: var(--color-red);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: opacity 100ms ease-out;
+}
+.stop-btn:hover { opacity: 0.85; }
+.stop-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* ===== PROGRESS STEPS ===== */
+.progress-steps {
+  display: none;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+.progress-steps.visible { display: block; animation: fadeIn 200ms ease-out; }
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--text-quaternary);
+  transition: color 200ms;
+}
+.progress-step.active { color: var(--accent); }
+.progress-step.done { color: var(--color-green); }
+.progress-step.error { color: var(--color-red); }
+.progress-step__icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.progress-step__icon .step-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(94,106,210,0.3);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+.progress-step__icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+.progress-step__detail {
+  font-size: 11px;
+  color: var(--text-quaternary);
+  margin-left: auto;
+  font-family: var(--font-mono);
+}
+
+/* ===== SETTINGS PANEL ===== */
+.settings-panel {
+  display: none;
+  margin-bottom: 32px;
+  animation: slideDown 200ms ease-out;
+}
+.settings-panel.open {
+  display: block;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.panel-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+}
+.panel-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.panel-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.panel-card__badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(48,164,108,0.12);
+  color: var(--color-green);
+}
+.panel-card__badge.disconnected {
+  background: rgba(229,72,77,0.12);
+  color: var(--color-red);
+}
+.panel-card__badge.server {
+  background: rgba(245,166,35,0.12);
+  color: var(--color-amber);
+}
+.field-group {
+  margin-bottom: 16px;
+}
+.field-group:last-child {
+  margin-bottom: 0;
+}
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+.field-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 200ms ease-out;
+}
+.field-input:focus {
+  border-color: var(--accent);
+}
+.field-hint {
+  font-size: 12px;
+  color: var(--text-quaternary);
+  margin-top: 4px;
+}
+
+/* Prompt textarea */
+.prompt-textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  outline: none;
+  resize: vertical;
+  transition: border-color 200ms ease-out;
+}
+.prompt-textarea:focus {
+  border-color: var(--accent);
+}
+.prompt-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+.btn-sm {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 100ms ease-out;
+  border: none;
+}
+.btn-sm--primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-sm--primary:hover {
+  background: var(--accent-hover);
+}
+.btn-sm--ghost {
+  background: transparent;
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-default);
+}
+.btn-sm--ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: var(--glass-bg);
+}
+
+/* ===== HISTORY PANEL ===== */
+.history-panel {
+  display: none;
+  margin-bottom: 32px;
+  animation: slideDown 200ms ease-out;
+}
+.history-panel.open { display: block; }
+.history-list {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 100ms;
+  border-bottom: 1px solid var(--border-default);
+}
+.history-item:last-child { border-bottom: none; }
+.history-item:hover { background: var(--glass-bg); }
+.history-item__url {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.history-item__date {
+  font-size: 11px;
+  color: var(--text-quaternary);
+  white-space: nowrap;
+}
+.history-item__delete {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--text-quaternary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 100ms, background 100ms;
+}
+.history-item__delete:hover {
+  color: var(--color-red);
+  background: rgba(229,72,77,0.12);
+}
+.history-item__delete svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+.history-empty {
+  text-align: center;
+  padding: 32px 0;
+  font-size: 13px;
+  color: var(--text-quaternary);
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--border-default) 20%, var(--border-default) 80%, transparent 100%);
+  margin: 0 0 32px;
+}
+
+/* ===== RESULT AREA ===== */
+.result-section {
+  display: none;
+}
+.result-section.visible {
+  display: block;
+  animation: fadeIn 300ms ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.result-header__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.result-header__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-green);
+}
+.result-header__dot.streaming {
+  animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.result-header__actions {
+  display: flex;
+  gap: 6px;
+}
+.copy-btn, .download-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  border: 1px solid var(--border-default);
+  background: none;
+  transition: all 100ms ease-out;
+}
+.copy-btn:hover, .download-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: var(--glass-bg);
+}
+.copy-btn svg, .download-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+.result-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: var(--text-quaternary);
+  font-family: var(--font-mono);
+}
+
+.result-content {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  min-height: 200px;
+}
+/* Markdown rendered styles */
+.result-content h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 16px; line-height: 1.2; }
+.result-content h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 32px 0 12px; line-height: 1.3; color: var(--text-primary); }
+.result-content h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin: 24px 0 8px; line-height: 1.4; }
+.result-content h4 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; line-height: 1.4; }
+.result-content p { margin: 0 0 12px; color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+.result-content ul, .result-content ol { margin: 0 0 12px; padding-left: 20px; color: var(--text-secondary); }
+.result-content li { margin-bottom: 4px; font-size: 15px; line-height: 1.6; }
+.result-content strong { color: var(--text-primary); font-weight: 600; }
+.result-content em { font-style: italic; color: var(--text-secondary); }
+.result-content code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg-surface);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+}
+.result-content pre {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+.result-content pre code {
+  background: none;
+  padding: 0;
+  color: var(--text-secondary);
+}
+.result-content blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+  margin: 12px 0;
+  color: var(--text-tertiary);
+}
+.result-content hr {
+  border: none;
+  height: 1px;
+  background: var(--border-default);
+  margin: 24px 0;
+}
+.result-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.result-content th {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-hover);
+  color: var(--text-tertiary);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.result-content td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 80px 0;
+}
+.empty-state__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.empty-state__icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: none;
+}
+.empty-state__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.empty-state__desc {
+  font-size: 14px;
+  color: var(--text-quaternary);
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  padding: 10px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  opacity: 0;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.error {
+  border-color: rgba(229,72,77,0.3);
+  color: var(--color-red);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .hero { padding: 48px 0 32px; }
+  .hero__title { font-size: 28px; }
+  .input-group { flex-direction: column; }
+  .generate-btn, .stop-btn { justify-content: center; height: 44px; }
+  .result-content { padding: 20px; }
+  .result-content h1 { font-size: 22px; }
+  .result-content h2 { font-size: 18px; }
+  .panel-card { padding: 16px; }
+  .result-header { flex-direction: column; gap: 8px; align-items: flex-start; }
+  .result-meta { flex-wrap: wrap; gap: 8px; }
+}
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar__inner">
+    <div class="navbar__logo">
+      <div class="navbar__logo-icon">W</div>
+      What's This UX
+    </div>
+    <div class="navbar__actions">
+      <button class="navbar__btn" id="btnHistory" onclick="togglePanel('history')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        History
+        <span class="history-count" id="historyCount" style="display:none">0</span>
+      </button>
+      <button class="navbar__btn" id="btnPrompt" onclick="togglePanel('prompt')">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Prompt
+      </button>
+      <button class="navbar__btn" id="btnSettings" onclick="togglePanel('settings')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero__title">What's This UX</h1>
+    <p class="hero__subtitle">URL을 입력하면 서비스 UX 분석 기획서를 자동으로 생성합니다</p>
+  </section>
+
+  <!-- URL Input -->
+  <section class="input-section">
+    <div class="input-group" id="inputGroup">
+      <input type="url" class="url-input" id="urlInput" placeholder="https://example.com" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')generate()">
+      <button class="generate-btn" id="generateBtn" onclick="generate()">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        분석 시작
+      </button>
+    </div>
+  </section>
+
+  <!-- Progress Steps -->
+  <div class="progress-steps" id="progressSteps">
+    <div class="progress-step" id="step1">
+      <div class="progress-step__icon" id="step1Icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg></div>
+      <span>웹사이트 스크래핑</span>
+      <span class="progress-step__detail" id="step1Detail"></span>
+    </div>
+    <div class="progress-step" id="step2">
+      <div class="progress-step__icon" id="step2Icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg></div>
+      <span>AI 분석 요청</span>
+      <span class="progress-step__detail" id="step2Detail"></span>
+    </div>
+    <div class="progress-step" id="step3">
+      <div class="progress-step__icon" id="step3Icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg></div>
+      <span>기획서 생성 중</span>
+      <span class="progress-step__detail" id="step3Detail"></span>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="panel-card">
+      <div class="panel-card__header">
+        <span class="panel-card__title">API Settings</span>
+        <span class="panel-card__badge" id="apiBadge">Not set</span>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Gemini API Key</label>
+        <input type="password" class="field-input" id="apiKeyInput" placeholder="AIzaSy..." oninput="saveApiKey()">
+        <p class="field-hint">입력하지 않으면 서버 환경변수를 사용합니다</p>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Model</label>
+        <input type="text" class="field-input" id="modelInput" value="gemini-2.0-flash" oninput="saveModel()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Prompt Panel -->
+  <div class="settings-panel" id="promptPanel">
+    <div class="panel-card">
+      <div class="panel-card__header">
+        <span class="panel-card__title">AI Prompt</span>
+      </div>
+      <textarea class="prompt-textarea" id="promptTextarea"></textarea>
+      <div class="prompt-actions">
+        <button class="btn-sm btn-sm--ghost" onclick="resetPrompt()">기본값 복원</button>
+        <button class="btn-sm btn-sm--primary" onclick="savePrompt()">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Panel -->
+  <div class="history-panel" id="historyPanel">
+    <div class="panel-card">
+      <div class="panel-card__header">
+        <span class="panel-card__title">분석 히스토리</span>
+        <button class="btn-sm btn-sm--ghost" onclick="clearHistory()" id="clearHistoryBtn">전체 삭제</button>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Result -->
+  <section class="result-section" id="resultSection">
+    <div class="result-header">
+      <div class="result-header__title">
+        <span class="result-header__dot" id="statusDot"></span>
+        <span id="statusText">생성 완료</span>
+      </div>
+      <div class="result-header__actions">
+        <button class="download-btn" onclick="downloadResult()">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          다운로드
+        </button>
+        <button class="copy-btn" onclick="copyResult()">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          복사
+        </button>
+      </div>
+    </div>
+    <div class="result-meta" id="resultMeta"></div>
+    <div class="result-content" id="resultContent"></div>
+  </section>
+
+  <!-- Empty State -->
+  <section class="empty-state" id="emptyState">
+    <div class="empty-state__icon">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    </div>
+    <p class="empty-state__title">URL을 입력하고 분석 시작 버튼을 누르세요</p>
+    <p class="empty-state__desc">서비스의 웹사이트 URL을 분석하여 UX 기획서를 생성합니다</p>
+  </section>
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Default Prompt =====
+const DEFAULT_PROMPT = `당신은 서비스 기획 및 UX 분석 전문가입니다.
+아래 URL에서 스크래핑한 웹사이트 내용을 심층 분석하여 UX 분석 기획서를 작성하세요.
+
+기획서에는 다음 항목을 포함합니다:
+
+## 1. 서비스 개요
+- 서비스명, 핵심 가치, 타겟 사용자
+
+## 2. 주요 기능 분석
+- 핵심 기능 목록과 각 기능의 설명
+
+## 3. 사용자 경험 (UX) 분석
+- 사용자 플로우, UI 특징, 장단점
+- 정보 구조(IA) 분석
+- 인터랙션 패턴
+
+## 4. 비즈니스 모델
+- 수익 구조, 가격 정책 (확인 가능한 경우)
+
+## 5. 경쟁 우위 및 차별점
+- 유사 서비스 대비 강점
+
+## 6. 개선 제안
+- UX/기능/비즈니스 관점의 개선 아이디어
+- 우선순위와 예상 임팩트
+
+마크다운 형식으로 작성하세요. 분석이 어려운 부분은 추론하되 명시하세요.`;
+
+// ===== State =====
+let isGenerating = false;
+let rawResult = '';
+let abortController = null;
+let generationStartTime = null;
+
+// ===== Init =====
+function init() {
+  const savedKey = localStorage.getItem('apiKey') || '';
+  const savedModel = localStorage.getItem('model') || 'gemini-2.0-flash';
+  const savedPrompt = localStorage.getItem('prompt') || DEFAULT_PROMPT;
+
+  document.getElementById('apiKeyInput').value = savedKey;
+  document.getElementById('modelInput').value = savedModel;
+  document.getElementById('promptTextarea').value = savedPrompt;
+  updateApiBadge(savedKey);
+  updateHistoryCount();
+}
+
+// ===== Panel Toggle =====
+function togglePanel(panel) {
+  const panels = {
+    settings: document.getElementById('settingsPanel'),
+    prompt: document.getElementById('promptPanel'),
+    history: document.getElementById('historyPanel'),
+  };
+  const buttons = {
+    settings: document.getElementById('btnSettings'),
+    prompt: document.getElementById('btnPrompt'),
+    history: document.getElementById('btnHistory'),
+  };
+
+  const target = panels[panel];
+  const isOpen = target.classList.contains('open');
+
+  Object.values(panels).forEach(p => p.classList.remove('open'));
+  Object.values(buttons).forEach(b => b.classList.remove('active'));
+
+  if (!isOpen) {
+    target.classList.add('open');
+    buttons[panel].classList.add('active');
+    if (panel === 'history') renderHistory();
+  }
+}
+
+// ===== Settings =====
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  localStorage.setItem('apiKey', key);
+  updateApiBadge(key);
+}
+
+function updateApiBadge(key) {
+  const badge = document.getElementById('apiBadge');
+  if (key) {
+    badge.textContent = 'Connected';
+    badge.className = 'panel-card__badge';
+  } else {
+    badge.textContent = 'Server key';
+    badge.className = 'panel-card__badge server';
+  }
+}
+
+function saveModel() {
+  localStorage.setItem('model', document.getElementById('modelInput').value.trim());
+}
+
+// ===== Prompt =====
+function savePrompt() {
+  localStorage.setItem('prompt', document.getElementById('promptTextarea').value);
+  showToast('프롬프트가 저장되었습니다');
+}
+
+function resetPrompt() {
+  document.getElementById('promptTextarea').value = DEFAULT_PROMPT;
+  localStorage.setItem('prompt', DEFAULT_PROMPT);
+  showToast('기본 프롬프트로 복원되었습니다');
+}
+
+// ===== Progress Steps =====
+const STEP_DOT = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg>';
+const STEP_SPINNER = '<div class="step-spinner"></div>';
+const STEP_CHECK = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+const STEP_X = '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+function setStep(stepNum, state, detail) {
+  const step = document.getElementById(`step${stepNum}`);
+  const icon = document.getElementById(`step${stepNum}Icon`);
+  const detailEl = document.getElementById(`step${stepNum}Detail`);
+
+  step.className = 'progress-step ' + state;
+  if (state === 'active') icon.innerHTML = STEP_SPINNER;
+  else if (state === 'done') icon.innerHTML = STEP_CHECK;
+  else if (state === 'error') icon.innerHTML = STEP_X;
+  else icon.innerHTML = STEP_DOT;
+
+  if (detail !== undefined) detailEl.textContent = detail;
+}
+
+function resetSteps() {
+  for (let i = 1; i <= 3; i++) {
+    setStep(i, '', '');
+  }
+}
+
+// ===== Generate =====
+async function generate() {
+  const url = document.getElementById('urlInput').value.trim();
+  if (!url) {
+    showToast('URL을 입력하세요');
+    document.getElementById('urlInput').focus();
+    return;
+  }
+
+  try { new URL(url); } catch {
+    showToast('올바른 URL 형식이 아닙니다', true);
+    return;
+  }
+
+  if (isGenerating) return;
+  isGenerating = true;
+  rawResult = '';
+  generationStartTime = Date.now();
+  abortController = new AbortController();
+
+  // UI: show stop button
+  const inputGroup = document.getElementById('inputGroup');
+  const btn = document.getElementById('generateBtn');
+  btn.style.display = 'none';
+  const stopBtn = document.createElement('button');
+  stopBtn.className = 'stop-btn';
+  stopBtn.id = 'stopBtn';
+  stopBtn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg> 중단';
+  stopBtn.onclick = () => stopGeneration();
+  inputGroup.appendChild(stopBtn);
+
+  // UI: show progress
+  const progress = document.getElementById('progressSteps');
+  progress.classList.add('visible');
+  resetSteps();
+
+  document.getElementById('emptyState').style.display = 'none';
+  const resultSection = document.getElementById('resultSection');
+  resultSection.classList.add('visible');
+
+  const dot = document.getElementById('statusDot');
+  const statusText = document.getElementById('statusText');
+  dot.classList.add('streaming');
+  statusText.textContent = '분석 중...';
+
+  const resultContent = document.getElementById('resultContent');
+  resultContent.innerHTML = '';
+  document.getElementById('resultMeta').innerHTML = '';
+
+  const apiKey = localStorage.getItem('apiKey') || '';
+  const model = localStorage.getItem('model') || 'gemini-2.0-flash';
+  const prompt = localStorage.getItem('prompt') || DEFAULT_PROMPT;
+
+  // Step 1: Scraping
+  setStep(1, 'active', '');
+
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, prompt, model, apiKey }),
+      signal: abortController.signal,
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: 'Unknown error' }));
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+
+    // Step 1 done, Step 2 active
+    setStep(1, 'done', '');
+    setStep(2, 'active', '');
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let firstChunk = true;
+    let charCount = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() || '';
+
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          const data = line.slice(6);
+          if (data === '[DONE]') continue;
+          try {
+            const parsed = JSON.parse(data);
+            const content = parsed.choices?.[0]?.delta?.content || '';
+            if (content) {
+              if (firstChunk) {
+                // Step 2 done, Step 3 active
+                setStep(2, 'done', '');
+                setStep(3, 'active', '');
+                firstChunk = false;
+              }
+              rawResult += content;
+              charCount += content.length;
+              resultContent.innerHTML = renderMarkdown(rawResult);
+              // Auto scroll
+              resultContent.scrollTop = resultContent.scrollHeight;
+              // Update char count
+              document.getElementById('step3Detail').textContent = `${charCount.toLocaleString()} chars`;
+            }
+          } catch {}
+        }
+      }
+    }
+
+    // All done
+    setStep(3, 'done', `${charCount.toLocaleString()} chars`);
+    dot.classList.remove('streaming');
+    statusText.textContent = '분석 완료';
+
+    const elapsed = ((Date.now() - generationStartTime) / 1000).toFixed(1);
+    document.getElementById('resultMeta').innerHTML =
+      `<span>${url}</span><span>${elapsed}s</span><span>${charCount.toLocaleString()} chars</span>`;
+
+    // Save to history
+    saveToHistory(url, rawResult, elapsed);
+
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      dot.classList.remove('streaming');
+      statusText.textContent = '중단됨';
+      setStep(3, 'error', '중단');
+      if (rawResult) {
+        resultContent.innerHTML = renderMarkdown(rawResult + '\n\n---\n*생성이 중단되었습니다.*');
+      }
+    } else {
+      dot.classList.remove('streaming');
+      statusText.textContent = '오류 발생';
+      for (let i = 1; i <= 3; i++) {
+        const s = document.getElementById(`step${i}`);
+        if (s.classList.contains('active')) {
+          setStep(i, 'error', '');
+          break;
+        }
+      }
+      resultContent.innerHTML = `<p style="color:var(--color-red)"><strong>오류:</strong> ${escapeHtml(err.message)}</p>
+        <p style="color:var(--text-quaternary); font-size:13px; margin-top:12px;">Settings에서 API 키를 확인하거나, 서버가 실행 중인지 확인하세요.</p>`;
+    }
+  } finally {
+    isGenerating = false;
+    abortController = null;
+
+    // Restore generate button
+    const stopBtnEl = document.getElementById('stopBtn');
+    if (stopBtnEl) stopBtnEl.remove();
+    btn.style.display = '';
+
+    // Hide progress after delay
+    setTimeout(() => {
+      document.getElementById('progressSteps').classList.remove('visible');
+    }, 3000);
+  }
+}
+
+function stopGeneration() {
+  if (abortController) {
+    abortController.abort();
+  }
+}
+
+// ===== History =====
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem('uxHistory') || '[]');
+  } catch { return []; }
+}
+
+function saveToHistory(url, content, elapsed) {
+  const history = getHistory();
+  history.unshift({
+    id: Date.now(),
+    url,
+    content,
+    elapsed,
+    date: new Date().toISOString(),
+  });
+  // Keep max 20 items
+  if (history.length > 20) history.length = 20;
+  localStorage.setItem('uxHistory', JSON.stringify(history));
+  updateHistoryCount();
+}
+
+function updateHistoryCount() {
+  const count = getHistory().length;
+  const el = document.getElementById('historyCount');
+  if (count > 0) {
+    el.style.display = '';
+    el.textContent = count;
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  const history = getHistory();
+
+  if (history.length === 0) {
+    list.innerHTML = '<li class="history-empty">분석 히스토리가 없습니다</li>';
+    document.getElementById('clearHistoryBtn').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('clearHistoryBtn').style.display = '';
+  list.innerHTML = history.map(item => {
+    const date = new Date(item.date);
+    const dateStr = `${date.getMonth()+1}/${date.getDate()} ${date.getHours()}:${String(date.getMinutes()).padStart(2,'0')}`;
+    return `<li class="history-item" onclick="loadHistory(${item.id})">
+      <span class="history-item__url">${escapeHtml(item.url)}</span>
+      <span class="history-item__date">${dateStr}</span>
+      <button class="history-item__delete" onclick="event.stopPropagation();deleteHistory(${item.id})" title="삭제">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </li>`;
+  }).join('');
+}
+
+function loadHistory(id) {
+  const item = getHistory().find(h => h.id === id);
+  if (!item) return;
+
+  rawResult = item.content;
+  document.getElementById('urlInput').value = item.url;
+  document.getElementById('emptyState').style.display = 'none';
+
+  const resultSection = document.getElementById('resultSection');
+  resultSection.classList.add('visible');
+
+  document.getElementById('statusDot').classList.remove('streaming');
+  document.getElementById('statusText').textContent = '히스토리에서 불러옴';
+  document.getElementById('resultContent').innerHTML = renderMarkdown(rawResult);
+  document.getElementById('resultMeta').innerHTML =
+    `<span>${escapeHtml(item.url)}</span><span>${item.elapsed}s</span><span>${item.content.length.toLocaleString()} chars</span>`;
+
+  // Close history panel
+  togglePanel('history');
+  showToast('히스토리에서 불러왔습니다');
+}
+
+function deleteHistory(id) {
+  const history = getHistory().filter(h => h.id !== id);
+  localStorage.setItem('uxHistory', JSON.stringify(history));
+  updateHistoryCount();
+  renderHistory();
+}
+
+function clearHistory() {
+  localStorage.removeItem('uxHistory');
+  updateHistoryCount();
+  renderHistory();
+  showToast('히스토리가 삭제되었습니다');
+}
+
+// ===== Markdown Renderer =====
+function renderMarkdown(md) {
+  let html = escapeHtml(md);
+
+  // Code blocks
+  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Headers
+  html = html.replace(/^#### (.+)$/gm, '<h4>$1</h4>');
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+  // Bold
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Italic
+  html = html.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
+  // Blockquote
+  html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
+  // HR
+  html = html.replace(/^---$/gm, '<hr>');
+  // Unordered list
+  html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
+  html = html.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+  // Ordered list
+  html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+  // Tables
+  html = html.replace(/^\|(.+)\|$/gm, (match, content) => {
+    const cells = content.split('|').map(c => c.trim());
+    if (cells.every(c => /^[-:]+$/.test(c))) return '';
+    const tag = 'td';
+    return '<tr>' + cells.map(c => `<${tag}>${c}</${tag}>`).join('') + '</tr>';
+  });
+  html = html.replace(/((?:<tr>.*<\/tr>\n?)+)/g, '<table>$1</table>');
+  // Paragraphs
+  html = html.replace(/^(?!<[a-z])((?!<\/)[^\n]+)$/gm, '<p>$1</p>');
+  // Clean up empty paragraphs
+  html = html.replace(/<p>\s*<\/p>/g, '');
+
+  return html;
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ===== Copy & Download =====
+function copyResult() {
+  if (!rawResult) return;
+  navigator.clipboard.writeText(rawResult).then(() => {
+    showToast('클립보드에 복사되었습니다');
+  });
+}
+
+function downloadResult() {
+  if (!rawResult) return;
+  const url = document.getElementById('urlInput').value.trim();
+  let filename = 'ux-analysis';
+  try {
+    filename = new URL(url).hostname.replace('www.', '').replace(/\./g, '-');
+  } catch {}
+
+  const blob = new Blob([rawResult], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${filename}-ux-analysis.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('파일이 다운로드됩니다');
+}
+
+// ===== Toast =====
+function showToast(msg, isError) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => toast.className = 'toast', 2500);
+}
+
+// ===== Boot =====
+init();
+</script>
+</body>
+</html>
